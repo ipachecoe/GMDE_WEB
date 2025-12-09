@@ -1,0 +1,309 @@
+.alert-Liv {
+  color: #85004f;
+  background-color: #ffcdea;
+  border-color: #ffb8e2;
+}
+
+.alert-Liv hr {
+  border-top-color: #ff9fd8;
+}
+
+.alert-Liv .alert-link {
+  color: #520031;
+}
+
+.badge-Liv {
+  color: #fff;
+  background-color: #FF0198;
+}
+
+.badge-Liv[href]:hover, .badge-Liv[href]:focus {
+  color: #fff;
+  background-color: #cd0079;
+}
+
+.bg-Liv {
+  background-color: #FF0198 !important;
+}
+
+a.bg-Liv:hover, a.bg-Liv:focus,
+button.bg-Liv:hover,
+button.bg-Liv:focus {
+  background-color: #cd0079 !important;
+}
+
+.border-Liv {
+  border-color: #FF0198 !important;
+}
+
+.btn-Liv {
+  white-space : nowrap;
+  color: #fff;
+  background-color: #FF0198;
+  border-color: #FF0198;
+  margin: 0 0.2em 0 0.2em;
+}
+
+.btn-Liv:hover {
+  color: #fff;
+  background-color: #dc0082;
+  border-color: #cd0079;
+}
+
+.btn-Liv:focus, .btn-Liv.focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 1, 152, 0.5);
+}
+
+.btn-Liv.disabled, .btn-Liv:disabled {
+  color: #fff;
+  background-color: #FF0198;
+  border-color: #FF0198;
+}
+
+.btn-Liv:not(:disabled):not(.disabled):active, .btn-Liv:not(:disabled):not(.disabled).active, .show > .btn-Liv.dropdown-toggle {
+  color: #fff;
+  background-color: #cd0079;
+  border-color: #bd0070;
+}
+
+.btn-Liv:not(:disabled):not(.disabled):active:focus, .btn-Liv:not(:disabled):not(.disabled).active:focus, .show > .btn-Liv.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 1, 152, 0.5);
+}
+
+.btn-outline-Liv {
+  color: #FF0198;
+  background-color: transparent;
+  border-color: #FF0198;
+}
+
+.btn-outline-Liv:hover {
+  color: #fff;
+  background-color: #FF0198;
+  border-color: #FF0198;
+}
+
+.btn-outline-Liv:focus, .btn-outline-Liv.focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 1, 152, 0.5);
+}
+
+.btn-outline-Liv.disabled, .btn-outline-Liv:disabled {
+  color: #FF0198;
+  background-color: transparent;
+}
+
+.btn-outline-Liv:not(:disabled):not(.disabled):active, .btn-outline-Liv:not(:disabled):not(.disabled).active, .show > .btn-outline-Liv.dropdown-toggle {
+  color: #fff;
+  background-color: #FF0198;
+  border-color: #FF0198;
+}
+
+.btn-outline-Liv:not(:disabled):not(.disabled):active:focus, .btn-outline-Liv:not(:disabled):not(.disabled).active:focus, .show > .btn-outline-Liv.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 1, 152, 0.5);
+}
+
+.list-group-item-Liv {
+  color: #85004f;
+  background-color: #ffb8e2;
+}
+
+.list-group-item-Liv.list-group-item-action:hover, .list-group-item-Liv.list-group-item-action:focus {
+  color: #85004f;
+  background-color: #ff9fd8;
+}
+
+.list-group-item-Liv.list-group-item-action.active {
+  color: #fff;
+  background-color: #85004f;
+  border-color: #85004f;
+}
+
+.table-Liv,
+.table-Liv > th,
+.table-Liv > td {
+  background-color: #ffb8e2;
+}
+
+.table-hover .table-Liv:hover {
+  background-color: #ff9fd8;
+}
+
+.table-hover .table-Liv:hover > td,
+.table-hover .table-Liv:hover > th {
+  background-color: #ff9fd8;
+}
+
+.text-Liv {
+  color: #FF0198 !important;
+}
+
+a.text-Liv:hover, a.text-Liv:focus {
+  color: #cd0079 !important;
+}
+
+
+.alert-Liv2 {
+  color: #000000;
+  background-color: #666666;
+  border-color: #5b5b5b;
+  margin: 0 0.2em 0 0.2em;
+}
+
+.alert-Liv2 hr {
+  border-top-color: #4f4f4f;
+}
+
+.alert-Liv2 .alert-link {
+  color: #000000;
+}
+
+.badge-Liv2 {
+  color: #fff;
+  background-color: #000000;
+}
+
+.badge-Liv2[href]:hover, .badge-Liv2[href]:focus {
+  color: #fff;
+  background-color: #000000;
+}
+
+.bg-Liv2 {
+  background-color: #000000 !important;
+}
+
+a.bg-Liv2:hover, a.bg-Liv2:focus,
+button.bg-Liv2:hover,
+button.bg-Liv2:focus {
+  background-color: #000000 !important;
+}
+
+.border-Liv2 {
+  border-color: #000000 !important;
+}
+
+.btn-Liv2 {
+  white-space : nowrap;
+  color: #fff;
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-Liv2:hover {
+  color: #fff;
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-Liv2:focus, .btn-Liv2.focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.5);
+}
+
+.btn-Liv2.disabled, .btn-Liv2:disabled {
+  color: #fff;
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-Liv2:not(:disabled):not(.disabled):active, .btn-Liv2:not(:disabled):not(.disabled).active, .show > .btn-Liv2.dropdown-toggle {
+  color: #fff;
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-Liv2:not(:disabled):not(.disabled):active:focus, .btn-Liv2:not(:disabled):not(.disabled).active:focus, .show > .btn-Liv2.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.5);
+}
+
+.btn-outline-Liv2 {
+  color: #000000;
+  background-color: transparent;
+  border-color: #000000;
+}
+
+.btn-outline-Liv2:hover {
+  color: #fff;
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-outline-Liv2:focus, .btn-outline-Liv2.focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.5);
+}
+
+.btn-outline-Liv2.disabled, .btn-outline-Liv2:disabled {
+  color: #000000;
+  background-color: transparent;
+}
+
+.btn-outline-Liv2:not(:disabled):not(.disabled):active, .btn-outline-Liv2:not(:disabled):not(.disabled).active, .show > .btn-outline-Liv2.dropdown-toggle {
+  color: #fff;
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-outline-Liv2:not(:disabled):not(.disabled):active:focus, .btn-outline-Liv2:not(:disabled):not(.disabled).active:focus, .show > .btn-outline-Liv2.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.5);
+}
+
+.list-group-item-Liv2 {
+  color: #000000;
+  background-color: #5b5b5b;
+}
+
+.list-group-item-Liv2.list-group-item-action:hover, .list-group-item-Liv2.list-group-item-action:focus {
+  color: #000000;
+  background-color: #4f4f4f;
+}
+
+.list-group-item-Liv2.list-group-item-action.active {
+  color: #fff;
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.table-Liv2,
+.table-Liv2 > th,
+.table-Liv2 > td {
+  background-color: #5b5b5b;
+}
+
+.table-hover .table-Liv2:hover {
+  background-color: #4f4f4f;
+}
+
+.table-hover .table-Liv2:hover > td,
+.table-hover .table-Liv2:hover > th {
+  background-color: #4f4f4f;
+}
+
+.text-Liv2 {
+  color: #000000 !important;
+}
+
+a.text-Liv2:hover, a.text-Liv2:focus {
+  color: #000000 !important;
+}
+
+.form-control:focus{
+	border-color: transparent;
+	box-shadow: 0 0 0.3rem 0.001rem rgba(255, 1, 152, 0.5);
+}
+.form-select:focus{
+	border-color: transparent;
+    box-shadow: 0 0 0.3rem 0.001rem rgba(255, 1, 152, 0.5);
+}
+.form-select {
+	padding-bottom: 0px;
+    padding-top: 0px;
+    border-radius: 3px;
+    min-width: 12em;
+}
+#head_filter .form-control {
+	padding: 0;
+	text-align: center;
+	min-width: 7em;
+}
+
+#head_filter .select-header {
+	padding: 0 2rem 0 2rem;
+	text-align: center;
+}

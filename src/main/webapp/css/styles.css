@@ -1,0 +1,95 @@
+.menu {
+    position: relative;
+}
+.menu nav {
+    display: block;
+    background: rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+.menu nav > a {
+    float: left;
+    color: #fff;
+    padding: .5em;
+    border-right: 1px solid rgba(0, 0, 0, 0.35);
+    transition: background .2s;
+    display: block;
+    
+    font-family:'Roboto Condensed';
+	font-size:17px;
+	text-decoration:none;
+    
+}
+.menu nav > a:hover {
+    background: rgba(0,0,0,0.4);
+}
+
+.menu .drop {
+    color: #fff;
+    padding: .5em;
+    background: rgba(F,F,F,0.5);
+    cursor: pointer;
+    display: none; /*ocultamos el botón*/
+}
+.menu .drop svg {
+    fill: #E10098;
+    vertical-align: middle;
+}
+
+
+.menu {
+	/*background: rgba(0,0,0,0.3);*/
+	
+	background-image: url(../img/liverpool_logo.gif);
+	background-repeat: no-repeat;
+	background-size: 130px 40px;
+	background-position: 55px 5px;
+	
+	border-bottom: 1px solid #d8d8d8;
+	
+}
+
+.menu .drop {display: inline-block;}/*volvemos a mostrar el botón*/
+
+.menu nav {/*ahora nuestro menú es una lista flotante*/
+        position: absolute;
+        z-index: 300;
+        background: #E10098;
+        min-width: 13rem;
+        display: none;
+        top: 100%;left: 0;
+    }
+
+.menu nav > a {/*y los ítems se alinean verticalmente*/
+        float: none;
+        border: 0 none;
+    }
+
+
+.menu nav.open {
+    display: block;/*el menu aparece*/
+}
+
+.menu .drop.open {
+    background: rgba(0,0,0,0.65);/*el boton cambia de color*/
+}
+
+
+.menu input {display: none}/*ocultamos el input*/
+
+#toggle:checked ~ nav{
+    display: block;
+}
+
+#toggle:checked ~ label{
+    background: rgba(E,1,0,0.65);
+}
+
+.ovDay{
+    font-weight: bolder;
+    color: #e22d98;
+}
+.sepAudit{
+    font-size: 1.5em;
+    width: 0.3em;
+    display: inline-block;
+}

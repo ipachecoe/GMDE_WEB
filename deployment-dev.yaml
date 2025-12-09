@@ -1,0 +1,57 @@
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "ms-web4pl"
+  namespace: "__CLUSTER_GKE_NAMESPACE__"
+  labels:
+    app: "web4pl"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "web4pl"
+  template:
+    metadata:
+      labels:
+        app: "web4pl"
+    spec:
+      volumes:
+      - name: keystore-volume
+        secret:
+          secretName: gestorp12
+      containers:
+      - name: "web4pl"
+        image: __LOCATION_DOCKER__-docker.pkg.dev/__PROJECT_ID_DOCKER__/__REPOSITORY_DOCKER__/web4pl:latest
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 600Mi
+        env:
+        - name: TZ
+          value: "America/Mexico_City"
+        volumeMounts:
+        - name: keystore-volume
+          mountPath: /etc/secret-keystore
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /Web4PL/healthcheck
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 120
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /Web4PL/healthcheck
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 100
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1

@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN" "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+<struts>
+	<constant name="struts.objectFactory" value="spring" />
+	<constant name="struts.enable.DynamicMethodInvocation"
+		value="true" />
+	<constant name="struts.devMode" value="false" />
+	<constant name="struts.i18n.reload" value="false" />
+	<constant name="struts.configuration.xml.reload" value="false" />
+	<constant name="struts.i18n.encoding" value="ISO-8859-1" />
+	<constant name="struts.custom.i18n.resources" value="global" />
+	<constant name="struts.ui.theme" value="simple" />
+
+	<package name="default" extends="struts-default" namespace="/">
+		<interceptors>
+			<interceptor name="exceptionInterceptor"
+				class="com.liverpool.fourpl.exception.ExceptionHandler" />
+			<interceptor name="cachingHeadersInterceptor"
+				class="com.liverpool.fourpl.exception.CachingHeadersInterceptor" />
+			<interceptor name="actionInterceptor"
+				class="com.liverpool.fourpl.interceptor.ActionInterceptor" />
+			<interceptor-stack name="interceptorStack">
+				<interceptor-ref name="defaultStack" />
+				<interceptor-ref name="actionInterceptor" />
+				<!-- <interceptor-ref name="exceptionInterceptor" /> -->
+			</interceptor-stack>
+		</interceptors>
+
+		<default-interceptor-ref
+			name="interceptorStack" />
+
+		<global-results>
+			<result name="exception">/jsp/exception.jsp</result>
+		</global-results>
+
+		<global-exception-mappings>
+			<exception-mapping
+				exception="java.sql.SQLException" result="exception" />
+			<exception-mapping exception="java.lang.Exception"
+				result="exception" />
+			<exception-mapping exception="java.lang.Throwable"
+				result="exception" />
+		</global-exception-mappings>
+	</package>
+
+
+	<package name="Login" namespace="/Login" extends="default">
+		<action name="login-*" method="{1}"
+			class="com.liverpool.fourpl.action.LoginAction">
+			<result name="success">/jsp/init/home.jsp</result>
+			<result name="mkp-success">/mkp/jsp/template.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+			<result name="version">/jsp/init/version.jsp</result>
+		</action>
+		<action name="geo-*" method="{1}"
+			class="com.liverpool.fourpl.action.LoginAction">
+		</action>
+	</package>
+	<!-- Módulo de Configuración -->
+	<package name="Config" namespace="/Config" extends="default">
+		<action name="config-*" method="{1}"
+			class="com.liverpool.fourpl.action.PrivilegiosAction">
+			<result name="privilegios">/jsp/config/privilegios.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Perfiles -->
+		<action name="perfil-*" method="{1}"
+			class="com.liverpool.fourpl.action.PerfilAction">
+			<result name="inicio">/jsp/config/perfiles.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Tarifas -->
+		<action name="tarifa-*" method="{1}"
+			class="com.liverpool.fourpl.action.TarifaActionNew">
+			<result name="inicio">/jsp/config/redInit.jsp</result>
+			<result name="tarifaInit">/jsp/config/redInit.jsp</result>
+			<result name="tarifaAC">/jsp/config/redAC.jsp</result>
+			<result name="fail">/jsp/config/redAC.jsp</result>
+			<result name="tarifaAudicion">/jsp/config/redAudicion.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<!-- MKPTarifas -->
+		<action name="redMkp-*" method="{1}"
+			class="com.liverpool.fourpl.action.TarifaMKPActionNew">
+			<result name="inicio">/jsp/config/redMkpInit.jsp</result>
+			<result name="tarifaInit">/jsp/config/redMkpInit.jsp</result>
+			<result name="tarifaAC">/jsp/config/redMkpAC.jsp</result>
+			<result name="fail">/jsp/config/redMkpAC.jsp</result>
+			<result name="tarifaAudicion">/jsp/config/redMkpAudicion.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<!-- Red BT -->
+		<action name="redBigT-*" method="{1}"
+			class="com.liverpool.fourpl.action.RedBtAction">
+			<result name="inicio">/jsp/config/redInitBT.jsp</result>
+			<result name="tarifaInit">/jsp/config/redInitBT.jsp</result>
+			<result name="tarifaAC">/jsp/config/redACBT.jsp</result>
+			<result name="fail">/jsp/config/redACBT.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+
+		</action>
+
+		<!-- Red BT -->
+		<action name="redBigT-*" method="{1}"
+			class="com.liverpool.fourpl.action.RedBtAction">
+			<result name="inicio">/jsp/config/redInitBT.jsp</result>
+			<result name="tarifaInit">/jsp/config/redInitBT.jsp</result>
+			<result name="tarifaAC">/jsp/config/redACBT.jsp</result>
+			<result name="fail">/jsp/config/redACBT.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+
+		</action>
+
+		<!-- Red Suburbia -->
+		<action name="redsuburbia-*" method="{1}"
+			class="com.liverpool.fourpl.action.RedSuburbiaAction">
+			<result name="inicio">/jsp/config/redInitSuburbia.jsp</result>
+			<result name="tarifaInit">/jsp/config/redInitSuburbia.jsp</result>
+			<result name="tarifaAC">/jsp/config/redACSuburbia.jsp</result>
+			<result name="fail">/jsp/config/redACSuburbia.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Estatus -->
+		<action name="estatus-*" method="{1}"
+			class="com.liverpool.fourpl.action.EstatusAction">
+			<result name="inicio">/jsp/config/estatusInit.jsp</result>
+			<result name="estatusAC">/jsp/config/estatusAC.jsp</result>
+			<result name="fail">/jsp/config/estatusAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Centros -->
+		<action name="center-*" method="{1}"
+			class="com.liverpool.fourpl.action.CentrosAction">
+			<result name="inicio">/jsp/config/centroInit.jsp</result>
+			<result name="mapaGeo">/jsp/config/centroMapa.jsp</result>
+			<result name="centroAC">/jsp/config/centroAC.jsp</result>
+			<result name="nuevocenter">/jsp/config/centroAC.jsp</result>
+			<result name="fail">/jsp/config/centroAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<!-- CP -->
+		<action name="cp-*" method="{1}"
+			class="com.liverpool.fourpl.action.CPAction">
+			<result name="inicio">/jsp/config/cpInit.jsp</result>
+			<result name="cpAc">/jsp/config/cpAC.jsp</result>
+			<result name="fail">/jsp/config/cpAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- CP MKP -->
+		<action name="mkpcp-*" method="{1}"
+			class="com.liverpool.fourpl.action.CPMKPAction">
+			<result name="inicio">/jsp/config/cpMkpInit.jsp</result>
+			<result name="cpAcMkp">/jsp/config/cpMkpAC.jsp</result>
+			<result name="fail">/jsp/config/cpMkpAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- 3PL -->
+		<action name="3pl-*" method="{1}"
+			class="com.liverpool.fourpl.action._3PLAction">
+			<result name="inicio">/jsp/config/3plInit.jsp</result>
+			<result name="3pl_3pl">/jsp/config/3plAC.jsp</result>
+			<result name="fail">/jsp/config/3plAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Usuarios -->
+		<action name="usuario-*" method="{1}"
+			class="com.liverpool.fourpl.action.UsuariosAction">
+			<result name="inicio">/jsp/config/usuarioInit.jsp</result>
+			<result name="usuariosAC">/jsp/config/usuarioAC.jsp</result>
+			<result name="fail">/jsp/config/usuarioAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+			<result name="event">/jsp/config/usuariosEvent.jsp</result>
+			<result name="descargaReporte" type="stream">
+				<param name="inputName">csvStream</param>
+				<param name="bufferSize">4096</param>
+			</result>
+		</action>
+		<!-- Capacidades -->
+		<action name="capac-*" method="{1}"
+			class="com.liverpool.fourpl.action.CapacidadesAction">
+			<result name="inicio">/jsp/config/capacidadesInit.jsp</result>
+			<result name="detail1">/jsp/config/capacidadesStd.jsp</result>
+			<result name="detail2">/jsp/config/capacidadesOvr.jsp</result>
+			<result name="detail3">/jsp/config/capacidadesEventos.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Capacidades MKP -->
+		<action name="capacmkp-*" method="{1}"
+			class="com.liverpool.fourpl.action.CapacidadesMKPAction">
+			<result name="inicio">/jsp/config/capacidadesMkpInit.jsp</result>
+			<result name="detail1">/jsp/config/capacidadesMkpStd.jsp</result>
+			<result name="detail2">/jsp/config/capacidadesMkpOvr.jsp</result>
+			<result name="detail3">/jsp/config/capacidadesMkpEventos.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<action name="updaload-*" method="{1}"
+			class="com.liverpool.fourpl.action.UploadFileAction">
+			<result name="inicio">/jsp/config/uploadFiles.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<action name="updaload-init" method="initUpload"
+			class="com.liverpool.fourpl.action.UploadFileAction">
+
+			<result name="inicio">/jsp/config/uploadFiles.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<action name="updaload-init" method="upFile"
+			class="com.liverpool.fourpl.action.UploadFileAction">
+
+			<interceptor-ref name="exception" />
+			<interceptor-ref name="i18n" />
+			<interceptor-ref name="fileUpload">
+			</interceptor-ref>
+			<interceptor-ref name="defaultStack"></interceptor-ref>
+
+			<result name="inicio">/jsp/config/uploadFiles.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<!-- Mermas FOD 2020 -->
+		<action name="mermas-*" method="{1}"
+			class="com.liverpool.fourpl.action.MermasAction">
+			<result name="inicio">/jsp/config/mermasInit.jsp</result>
+			<result name="mermasAC">/jsp/config/mermasAc.jsp</result>
+			<result name="fail">/jsp/config/usuarioAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<!-- Tipo Servicio VHCE 2022 -->
+		<action name="tiposervicio-*" method="{1}"
+			class="com.liverpool.fourpl.action.TipoServicioAction">
+			<result name="inicio">/jsp/config/tipoServicioInit.jsp</result>
+			<result name="tipoServAC">/jsp/config/tipoServicioAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<!-- Hub -->
+		<action name="hub-*" method="{1}"
+			class="com.liverpool.fourpl.action.HubAction">
+			<result name="inicio">/jsp/config/hubInit.jsp</result>
+			<result name="hubAC">/jsp/config/hubAC.jsp</result>
+			<result name="fail">/jsp/config/hubAC.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!--Capacidades Geo -->
+		<action name="capacgeo-*" method="{1}"
+			class="com.liverpool.fourpl.action.CapacidadesGeoActionOrigin">
+			<result name="inicio">/jsp/config/capacidadesInitGeo-Origin.jsp
+			</result>
+			<result name="detail1">/jsp/config/capacidadesStdGeo-origin.jsp</result>
+			<result name="detail2">/jsp/config/geolocalizadosOvr-origin.jsp</result>
+			<result name="detail3">/jsp/config/capacidadesGeoEventos-origin.jsp
+			</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!--Capacidades Geo NUEVOO -->
+		<action name="capacgeoNEW-*" method="{1}"
+			class="com.liverpool.fourpl.action.CapacidadesGeoAction">
+			<result name="inicio">/jsp/config/capacidadesInitGeo.jsp</result>
+			<result name="detail1">/jsp/config/capacidadesStdGeo.jsp</result>
+			<result name="detail2">/jsp/config/geolocalizadosOvr.jsp</result>
+			<result name="detail3">/jsp/config/capacidadesGeoEventos.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!--Capacidades Geo Mkp -->
+		<action name="capacgeomkp-*" method="{1}"
+			class="com.liverpool.fourpl.action.CapacidadesMKPGeoAction">
+			<result name="inicio">/jsp/config/capacidadesMkpInitGeo.jsp</result>
+			<result name="detail1">/jsp/config/capacidadesMkpStdGeo.jsp</result>
+			<result name="detail2">/jsp/config/geolocalizadosMkpOvr.jsp</result>
+			<result name="detail3">/jsp/config/capacidadesMkpGeoEventos.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+	</package>
+
+	<package name="Paqueteria" namespace="/Paqueteria"
+		extends="default">
+		<!-- Modulo de Asignación -->
+		<action name="asignar-*" method="{1}"
+			class="com.liverpool.fourpl.action.AsignarAction">
+			<result name="inicio">/jsp/app3pl/asignaGuia.jsp</result>
+			<result name="agregar">/jsp/app3pl/asignaGuiaAgrega.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo de Re Asignación -->
+		<action name="reasignar-*" method="{1}"
+			class="com.liverpool.fourpl.action.AsignarAction">
+			<result name="inicio">/jsp/app3pl/asignaGuia.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Recolectar -->
+		<action name="recolectar-*" method="{1}"
+			class="com.liverpool.fourpl.action.RecolectarAction">
+			<result name="inicio">/jsp/app3pl/recogeGuia.jsp</result>
+			<result name="add">/jsp/app3pl/recogeGuiaAgrega.jsp</result>
+			<result name="confirm">/jsp/app3pl/recogeGuiaConfirma.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Entregar -->
+		<action name="entregar-*" method="{1}"
+			class="com.liverpool.fourpl.action.EntregarAction">
+			<result name="inicio">/jsp/app3pl/entregaGuiaLista.jsp</result>
+			<result name="detail">/jsp/app3pl/entregaGuiaVisualiza.jsp</result>
+			<result name="confirm">/jsp/app3pl/entregaGuiaOk.jsp</result>
+			<result name="terminar">/jsp/app3pl/entregaGuiaNoEnt.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Retornar -->
+		<action name="retornar-*" method="{1}"
+			class="com.liverpool.fourpl.action.RetornarAction">
+			<result name="inicio">/jsp/app3pl/devuelveGuia.jsp</result>
+			<result name="confirma">/jsp/app3pl/devuelveGuiaConfirma.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Sin Asignar -->
+		<action name="sinAsignar-*" method="{1}"
+			class="com.liverpool.fourpl.action.SinAsignarAction">
+			<result name="inicio">/jsp/app3pl/consultaGuiaAsignada.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Retornar -->
+		<action name="retornarExt-*" method="{1}"
+			class="com.liverpool.fourpl.action.RetornarExternaAction">
+			<result name="inicio">/jsp/app3pl/devuelveGuiaExterna.jsp</result>
+			<result name="confirma">/jsp/app3pl/devuelveGuiaConfirma.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Escanear QR -->
+		<action name="scan-*" method="{1}"
+			class="com.liverpool.fourpl.action.ScanAction">
+			<result name="escanearqr">/jsp/app3pl/escanearqr.jsp</result>
+			<result name="recoleccionqr">/jsp/app3pl/recoleccionqr.jsp</result>
+			<result name="devolucionqr">/jsp/app3pl/devolucionqr.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Mejor Ruta -->
+		<action name="mr-*" method="{1}"
+			class="com.liverpool.fourpl.action.MejorRutaAction">
+			<result name="mejorruta">/jsp/app3pl/mejorruta.jsp</result>
+			<result name="descargaApp">/jsp/app3pl/descargaApp.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<!-- Modulo Performance de usuario -->
+		<action name="pfm-*" method="{1}"
+			class="com.liverpool.fourpl.action.PerformanceAction">
+			<result name="performance">/jsp/app3pl/performance.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+	</package>
+
+	<package name="Guia" namespace="/Guia" extends="default">
+		<action name="guia-*" method="{1}"
+			class="com.liverpool.fourpl.action.GuiaAction">
+			<result name="formaGuia">/jsp/guia/formaGuia.jsp</result>
+			<result name="formaGuiaFFC">/jsp/guia/formaGuiaFFC.jsp</result>
+			<result name="consultaGuia">/jsp/guia/consultaGuia.jsp</result>
+			<result name="guiaImprime">/jsp/guia/imprimeGuia.jsp</result>
+			<result name="acuse">/jsp/guia/acuse.jsp</result>
+			<result name="listaGuia">/jsp/guia/listaGuia.jsp</result>
+			<result name="listaBitaora">/jsp/guia/buzonEstatusBitacora.jsp</result>
+			<result name="listaBitacoraOMS">/jsp/guia/buzonEstatusBitacoraOMS.jsp</result>
+			<result name="rechazadas">/jsp/guia/rechazadas.jsp</result>
+			<result name="formaContraGuia">/jsp/guia/formaContraGuia.jsp</result>
+			<result name="formaDevolBTMKP">/jsp/guia/formaDevolBTMKP.jsp</result>
+			<result name="formaConciliacionEstatus">/jsp/guia/formaConciliacionEstatus.jsp</result>
+			<result name="formaConciliacionEstatusDownload" type="stream">
+				<param name="contentType">application/octet-stream</param>
+				<param name="inputName">inputStream</param>
+				<param name="contentDisposition">attachment;filename="${fileName}"</param>
+				<param name="bufferSize">4096</param>
+			</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+		<!-- Seguimiento CC Suburbia -->
+		<action name="seguimiento-*" method="{1}"
+			class="com.liverpool.fourpl.action.SeguimientoCcAction">
+			<result name="ccSuburbia">/jsp/guia/seguimientoCCSub.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+
+	</package>
+
+	<package name="Indicadores" namespace="/Indicadores"
+		extends="default">
+		<action name="indicador-*" method="{1}"
+			class="com.liverpool.fourpl.action.IndicadoresAction">
+			<result name="cantidades">/jsp/indicadores/cantidades.jsp</result>
+			<result name="costos">/jsp/indicadores/costos.jsp</result>
+			<result name="eficiencia">/jsp/indicadores/eficiencia.jsp</result>
+			<result name="tiempos">/jsp/indicadores/tiempos.jsp</result>
+			<result name="eficienciaGrafica">/jsp/indicadores/eficienciaGrafica.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<action name="indicadorKPI-*" method="{1}"
+			class="com.liverpool.fourpl.action.ReporteKPIAction">
+			<result name="costos2">/jsp/indicadores/costos2.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<action name="report-*" method="{1}"
+			class="com.liverpool.fourpl.action.ReportesAction">
+			<interceptor-ref name="exception" />
+			<interceptor-ref name="i18n" />
+			<interceptor-ref name="fileUpload"></interceptor-ref>
+			<interceptor-ref name="defaultStack"></interceptor-ref>
+
+			<result name="inicio">/jsp/config/reportes.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+			<result name="tblRepCenProx">/jsp/config/reporteCenProx.jsp</result>
+			<result name="expRepCenProx" type="stream">
+				<param name="inputName">csvStream</param>
+				<param name="bufferSize">4096</param>
+			</result>
+		</action>
+	</package>
+
+	<package name="Alertas" namespace="/Alertas" extends="default">
+		<action name="alertas-*" method="{1}"
+			class="com.liverpool.fourpl.action.AlertasAction">
+			<result name="inicio">/jsp/app3pl/alertas.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+		<action name="reportes-download"
+			class="com.liverpool.fourpl.action.AlertasAction"
+			method="downloadFile">
+			<result name="inicio" type="stream">
+				<param name="contentType">application/octet-stream</param>
+				<param name="inputName">inputStream</param>
+				<param name="contentDisposition">attachment;filename="${fileName}"</param>
+				<param name="bufferSize">4096</param>
+			</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+	</package>
+
+	<package name="Notificacion" namespace="/Notificacion"
+		extends="default,json-default">
+		<action name="notifNews" method="getAlertNew"
+			class="com.liverpool.fourpl.action.AlertasAction">
+			<result type="json">
+				<param name="noCache">true</param>
+				<param name="excludeNullProperties">true</param>
+				<param name="root">strJson</param>
+			</result>
+		</action>
+		<action name="checkAlerta" method="checkAlerta"
+			class="com.liverpool.fourpl.action.AlertasAction">
+			<result type="json">
+				<param name="noCache">true</param>
+				<param name="excludeNullProperties">true</param>
+				<param name="root">strJson</param>
+			</result>
+		</action>
+	</package>
+
+	<package name="LogisticRoute" namespace="/LogisticRoute"
+		extends="default">
+		
+<action name="logisticRoute-descargarTrazoCsv" 
+        class="com.liverpool.fourpl.action.LogisticRouteAction"
+        method="descargarTrazoCsv">
+
+    <result name="success" type="stream">
+        <param name="contentType">text/csv</param>
+        <param name="inputName">csvStream</param>
+        <param name="contentDisposition">
+            attachment;filename=trazosSuburbia.csv
+        </param>
+        <param name="bufferSize">4096</param>
+    </result>
+
+    <result name="inicio">/jsp/logistic/route/formaLogisticRouteTable.jsp</result>
+    <result name="login">/jsp/init/login.jsp</result>
+</action>
+
+
+		<action name="logisticRoute-*" method="{1}"
+			class="com.liverpool.fourpl.action.LogisticRouteAction">
+			<result name="inicio">/jsp/logistic/route/formaLogisticRouteTable.jsp
+			</result>
+			<result name="inic-consulta">/jsp/logistic/route/formaLogisticRouteConsultar.jsp
+			</result>
+			<result name="inic-crear">/jsp/logistic/route/formaLogisticRouteCrear.jsp
+			</result>
+			<result name="inic-actualizar">/jsp/logistic/route/formaLogisticRouteActualizar.jsp
+			</result>
+			<result name="eventos-trazo">/jsp/logistic/route/formaLogisticRouteEvento.jsp
+			</result>
+			<result name="login">/jsp/init/login.jsp</result>
+			<result name="none">NONE</result>
+		</action>
+	</package>
+
+	<package name="MKP-GuiasInteligentes" namespace="/mkp/GI"
+		extends="default">
+		<action name="gi-*" method="{1}"
+			class="com.liverpool.fourpl.mkp.action.GIAction">
+			<result name="inicio">/mkp/jsp/template.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+	</package>
+
+	<package name="MKP-Conf" namespace="/mkp/conf"
+		extends="default">
+		<action name="conf-*" method="{1}"
+			class="com.liverpool.fourpl.mkp.action.ConfAction">
+			<result name="inicio">/mkp/jsp/template.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+		</action>
+	</package>
+	
+	<package name="KPIs" namespace="/KPIs" extends="default">
+		<action name="kpis-*" method="{1}"
+			class="com.liverpool.fourpl.action.KPIsAction">
+			<result name="success">/jsp/kpis/demo.jsp</result>
+			<result name="mkp-success">/mkp/jsp/template.jsp</result>
+			<result name="login">/jsp/init/login.jsp</result>
+			<result name="version">/jsp/init/version.jsp</result>
+		</action>
+	</package>
+
+</struts>

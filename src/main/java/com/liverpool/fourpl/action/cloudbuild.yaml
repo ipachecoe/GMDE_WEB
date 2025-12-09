@@ -1,0 +1,65 @@
+steps:
+  - name: 'gcr.io/cloud-builders/gcloud'
+    entrypoint: 'bash'
+    args:
+    - '-c'
+    - |
+      sed -ie 's/__LOCATION_DOCKER__/${_LOCATION_DOCKER}/g ; s/__PROJECT_ID_DOCKER__/${_PROJECT_ID_DOCKER}/g ; s/__REPOSITORY_DOCKER__/${_REPOSITORY_DOCKER}/g ; s/__CLUSTER_GKE_NAMESPACE__/${_CLUSTER_GKE_NAMESPACE}/g' deployment-${BRANCH_NAME}.yaml
+      sed -i 's/__LOCATION_JRE_IMAGE_BASE__/${_LOCATION_JRE_IMAGE_BASE}/' Dockerfile
+
+  - name: ${_LOCATION_MAVEN_IMAGE_BASE}
+    entrypoint: mvn
+    args:
+      [
+        "package",
+        "spring-boot:repackage",
+        "-DgeneratePom=false",
+        "-Dartifact.env=${BRANCH_NAME}",
+        "-Dartifact.origin_location_mvn=${_ARTIFACT_ORIGIN_LOCATION_MVN}",
+        "-Dartifact.origin_project_mvn=${_ARTIFACT_PROJECT_ID_ORIGIN_REPOSITORY_MVN}",
+        "-Dartifact.origin_repository_mvn=${_ARTIFACT_REPOSITORY_ORIGIN_MVN}"
+      ]
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      [
+        "build",
+        "-t",
+        "$_LOCATION_DOCKER-docker.pkg.dev/$_PROJECT_ID_DOCKER/$_REPOSITORY_DOCKER/web4pl:0.0.1",
+        "-t",
+        "$_LOCATION_DOCKER-docker.pkg.dev/$_PROJECT_ID_DOCKER/$_REPOSITORY_DOCKER/web4pl:latest",
+        "."
+      ]
+
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["push", "-a", "${_LOCATION_DOCKER}-docker.pkg.dev/${_PROJECT_ID_DOCKER}/${_REPOSITORY_DOCKER}/web4pl"]
+
+  - name: "gcr.io/cloud-builders/gke-deploy"
+    args:
+      [
+        "run",
+        "--filename=deployment-${BRANCH_NAME}.yaml",
+        "--image=${_LOCATION_DOCKER}-docker.pkg.dev/${_PROJECT_ID_DOCKER}/${_REPOSITORY_DOCKER}/web4pl:latest",
+        "--location=${_CLUSTER_GKE_LOCATION}",
+        "--cluster=${_CLUSTER_GKE_NAME}", 
+        "--project=${_CLUSTER_GKE_PROJECT}",
+      ] 
+
+logsBucket: "gs://${_BUCKET_LOGS}/${REPO_NAME}"
+
+options:
+  dynamic_substitutions: true
+  substitution_option: 'ALLOW_LOOSE'
+substitutions:
+  _ARTIFACT_ORIGIN_LOCATION_MVN:  us-east4
+  _ARTIFACT_REPOSITORY_ORIGIN_MVN:  liverpool-log-gmde-4pl-maven-images-apps
+  _ARTIFACT_PROJECT_ID_ORIGIN_REPOSITORY_MVN: sit-cicd-images-apps
+  _LOCATION_DOCKER:   us-east4
+  _PROJECT_ID_DOCKER: sit-cicd-images-apps
+  _REPOSITORY_DOCKER: liverpool-log-gmde-4pl-dev-images-apps
+  _CLUSTER_GKE_LOCATION: us-east4-a
+  _CLUSTER_GKE_NAME: gkeloggmdedev-01
+  _CLUSTER_GKE_PROJECT: crp-dev-log-gmde
+  _LOCATION_MAVEN_IMAGE_BASE: us-east4-us-docker.pkg.dev/sit-cicd-images-base/liverpool-maven-images-base/maven:3-openjdk-8
+  _LOCATION_JRE_IMAGE_BASE: us-east4-us-docker.pkg.dev/sit-cicd-images-base/liverpool-eclipse-images-base/eclipse-temurin:8-jre
+  _CLUSTER_GKE_NAMESPACE: gestor-dev

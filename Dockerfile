@@ -1,0 +1,7 @@
+FROM __LOCATION_JRE_IMAGE_BASE__
+
+COPY target/Web4PL.war Web4PL.war
+
+EXPOSE 8443
+
+ENTRYPOINT java -jar Web4PL.war
